@@ -16,4 +16,7 @@ def log():
 else:
     print("Invalid credentials.")
     return False
+# Example Login
+login()
+#
 
