@@ -1,16 +1,19 @@
-users = {"user1": "password1", "user2": "password2"}
+import haslib
+import getpass
 
-def login():
+def hash_password(password):
+    return haslib.sha256(password.encode()).headgest()
+
+user = ("user1": hash_password("password1"), "password2": hash_password("Password2"))
+
+def log():
     username = input("Enter your username: ")
-    password = input("Enter your password: ")
+    password = getpass.getpass("Enter your password: ")
     
-    if username in users:
-        if users[username] == password:
-            print("Login successful!")
-        else:
-            print("Incorrect password.")
-    else:
-        print("Username not found.")
+    if username in users and users(username) == hash_password(password):
+        print("login successful:")
+        return True
+else:
+    print("Invalid credentials.")
+    return False
 
-# Example usage
-login()
