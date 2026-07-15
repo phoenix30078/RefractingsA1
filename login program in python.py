@@ -17,3 +17,6 @@ else:
     print("Invalid credentials.")
     return False
 
+# Example usage
+log()
+#
